@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.1] - 2026-12-22
+
+- Multi part profiles read the first part's frames straight from the animation folder when it has no
+  part folder, so animations drawn on one renderer need no subfolder.
+- When both exist the part folder is used, and the row warns about the ignored frames.
+- Folders that hold only loose frames now appear as rows in multi part profiles.
+
 ## [0.2.0] - 2026-10-14
 
 - Variant profiles: **Variant Of** shares a base profile's settings; variants keep their own roots,
