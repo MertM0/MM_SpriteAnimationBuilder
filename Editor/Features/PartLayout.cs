@@ -35,12 +35,28 @@ namespace MM.SpriteAnimation
 
         internal static bool IsAnimationFolder(SpriteAnimationProfile profile, string folder)
         {
-            if (!profile.MultiPart) return PngFiles.In(folder).Any();
-            return profile.Parts.Any(part => part.Token.Length > 0 && System.IO.Directory.Exists($"{folder}/{part.Token}"));
+            if (PngFiles.In(folder).Any()) return true;
+            return profile.MultiPart && profile.Parts.Any(part => part.Token.Length > 0 && System.IO.Directory.Exists($"{folder}/{part.Token}"));
         }
 
-        internal static string Directory(string animationFolder, SpritePart part) => part.Token.Length == 0 ? animationFolder : $"{animationFolder}/{part.Token}";
+        internal static string FolderToken(SpriteAnimationProfile profile, string animationFolder, SpritePart part)
+        {
+            if (part.Token.Length == 0 || part != profile.Parts[0]) return part.Token;
+            if (System.IO.Directory.Exists($"{animationFolder}/{part.Token}")) return part.Token;
+            return PngFiles.In(animationFolder).Any() ? string.Empty : part.Token;
+        }
 
-        internal static string Stem(SpriteAnimationProfile profile, string animation, SpritePart part) => part.Token.Length == 0 ? $"{profile.FilePrefix}{animation}_" : $"{profile.FilePrefix}{animation}_{part.Token}_";
+        internal static void WarnIgnoredFrames(SpriteAnimationProfile profile, AnimationSource source)
+        {
+            if (!profile.MultiPart) return;
+
+            string token = FolderToken(profile, source.Folder, profile.Parts[0]);
+            if (token.Length == 0 || !PngFiles.In(source.Folder).Any()) return;
+            source.AddWarning($"Frames directly in '{source.Folder}' are ignored; the '{token}' folder is used.");
+        }
+
+        internal static string Directory(string animationFolder, string token) => token.Length == 0 ? animationFolder : $"{animationFolder}/{token}";
+
+        internal static string Stem(SpriteAnimationProfile profile, string animation, string token) => token.Length == 0 ? $"{profile.FilePrefix}{animation}_" : $"{profile.FilePrefix}{animation}_{token}_";
     }
 }

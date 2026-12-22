@@ -1,7 +1,7 @@
 # MM Sprite Animation Builder
 [![license](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE.md)
 [![Unity](https://img.shields.io/badge/Unity-6000.0%2B-blue.svg)](https://unity.com/)
-[![version](https://img.shields.io/badge/version-0.2.0-blue.svg)](changelog.md)
+[![version](https://img.shields.io/badge/version-0.2.1-blue.svg)](changelog.md)
 
 _Sprite animation clips and Animator states from numbered PNG folders_
 
@@ -130,13 +130,19 @@ drawn in the **Anchor Sprite**, so a part such as the eyes turns around that poi
 ### Multi Part
 
 For characters drawn on several sprite renderers. Each part has a token, the path of its renderer
-and an optional flag, and its own subfolder. The first part sets the frame count; an optional part
-may skip frames and shows nothing on them.
+and an optional flag, and reads its frames from the subfolder named after the token. The first part
+sets the frame count; an optional part may skip frames and shows nothing on them.
+
+The first part's subfolder can be left out: its frames then sit directly in the animation folder,
+without the token in their names. If the subfolder exists, even empty, it is used instead. Other
+parts are always read from their own subfolders.
 
 ```
 Walk/
   Body/  Walk_Body_01.png ... Walk_Body_08.png
   Arm/   Walk_Arm_03.png  Walk_Arm_04.png
+Idle/
+  Idle_01.png ... Idle_06.png
 ```
 
 ### Reference Tracking

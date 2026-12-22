@@ -148,13 +148,15 @@ namespace MM.SpriteAnimation
         {
             foreach (SpritePart part in PartLayout.ActiveParts(profile))
             {
-                string directory = PartLayout.Directory(source.Folder, part);
-                string stem = PartLayout.Stem(profile, source.ArtName, part);
+                string token = PartLayout.FolderToken(profile, source.Folder, part);
+                string directory = PartLayout.Directory(source.Folder, token);
+                string stem = PartLayout.Stem(profile, source.ArtName, token);
                 IReadOnlyList<string> frames = part.Optional
                     ? SpriteFrameCollector.CollectOptional(PngFiles.In(directory), stem, part.Label, source.FrameCount, source.Parts[0].Part.Label, source.ProblemSink, source.WarningSink)
                     : CollectRequired(directory, stem, part.Label, source);
                 source.AddPart(new PartFrames(part, frames));
             }
+            PartLayout.WarnIgnoredFrames(profile, source);
 
             PartFrames first = source.Parts[0];
             foreach (PartFrames other in source.Parts.Skip(1))
